@@ -1,0 +1,45 @@
+{
+  "name": "war-sandbox-pc",
+  "version": "2.0.27",
+  "description": "WAR SANDBOX Desktop PC Edition",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.warsandbox.pc",
+    "productName": "War Sandbox",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "War-Sandbox-PC-Portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "War-Sandbox-PC-Setup.exe"
+    },
+    "files": [
+      "main.js",
+      "src/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}
