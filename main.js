@@ -1,35 +1,33 @@
-const { app, BrowserWindow, shell } = require('electron');
+const { app, BrowserWindow, Menu } = require('electron');
 const path = require('path');
 
+let mainWindow = null;
+
 function createWindow() {
-  const win = new BrowserWindow({
-    width: 1366,
-    height: 820,
-    minWidth: 960,
-    minHeight: 600,
-    backgroundColor: '#0d1117',
-    autoHideMenuBar: true,
+  mainWindow = new BrowserWindow({
+    width: 1100,
+    height: 720,
+    minWidth: 640,
+    minHeight: 480,
+    resizable: true,
+    show: false,
+    backgroundColor: '#0b1120',
+    title: "War sandbox ",
+
     webPreferences: {
+      contextIsolation: true,
       nodeIntegration: false,
-      contextIsolation: true
-    }
+      sandbox: true,
+      preload: path.join(__dirname, 'preload.js'),
+    },
   });
 
-  win.loadFile(path.join(__dirname, 'src', 'index.html'));
-
-  win.webContents.setWindowOpenHandler(({ url }) => {
-    shell.openExternal(url);
-    return { action: 'deny' };
-  });
+  Menu.setApplicationMenu(null);
+  mainWindow.loadFile(path.join(__dirname, 'index.html'));
+  mainWindow.once('ready-to-show', () => mainWindow.show());
+  mainWindow.on('closed', () => { mainWindow = null; });
 }
 
-app.whenReady().then(() => {
-  createWindow();
-  app.on('activate', () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow();
-  });
-});
-
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') app.quit();
-});
+app.whenReady().then(createWindow);
+app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
